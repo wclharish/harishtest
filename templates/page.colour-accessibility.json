@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "colour_accessibility": {
+      "type": "colour-accessibility",
+      "settings": {}
+    }
+  },
+  "order": [
+    "colour_accessibility"
+  ]
+}

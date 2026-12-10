@@ -1,0 +1,147 @@
+<section class="colour-doc" aria-labelledby="ColourDocTitle-{{ section.id }}">
+  <div class="colour-doc__inner">
+    <div class="colour-doc__stack">
+      <div class="colour-doc__status">
+        <p class="colour-doc__eyebrow">DESIGN SYSTEM / COLOUR</p>
+        <p class="colour-doc__meta">REFERENCE SNAPSHOT · 8 OCTOBER 2026</p>
+      </div>
+
+      <div class="colour-doc__hero">
+        <div class="colour-doc__intro">
+          <h1 class="colour-doc__title" id="ColourDocTitle-{{ section.id }}">Colour accessibility</h1>
+          <p class="colour-doc__subtitle">WCAG 2.2 AA · Black &amp; White contrast reference</p>
+          <p class="colour-doc__scope">
+            All 15 variables in the Colour collection, compared with Base/Black and Base/White. These results evaluate colour contrast only—not full WCAG 2.2 AA conformance.
+          </p>
+        </div>
+        <div class="colour-doc__coverage">
+          <p class="colour-doc__coverage-label">NORMAL-TEXT PAIRINGS</p>
+          <p class="colour-doc__coverage-stat">8 / 15 pass with Black</p>
+          <p class="colour-doc__coverage-stat">6 / 15 pass with White</p>
+        </div>
+      </div>
+
+      <div class="colour-doc__block">
+        <h2 class="colour-doc__heading">01 / Reading the results</h2>
+        <div class="colour-doc__cards">
+          <article class="colour-doc__card">
+            <div class="colour-doc__card-head">
+              <h3 class="colour-doc__card-title">Normal text</h3>
+              <p class="colour-doc__card-ratio">4.5:1</p>
+            </div>
+            <p class="colour-doc__card-copy">Minimum for regular-size text. Assess the actual foreground and background pairing.</p>
+            <p class="colour-doc__card-meta">SC 1.4.3 · Contrast (Minimum)</p>
+          </article>
+          <article class="colour-doc__card">
+            <div class="colour-doc__card-head">
+              <h3 class="colour-doc__card-title">Large text</h3>
+              <p class="colour-doc__card-ratio">3:1</p>
+            </div>
+            <p class="colour-doc__card-copy">At least 18pt regular (24 CSS px) or 14pt bold (≈18.67 CSS px), judged at rendered size.</p>
+            <p class="colour-doc__card-meta">SC 1.4.3 · Contrast (Minimum)</p>
+          </article>
+          <article class="colour-doc__card">
+            <div class="colour-doc__card-head">
+              <h3 class="colour-doc__card-title">UI &amp; meaningful graphics</h3>
+              <p class="colour-doc__card-ratio">3:1</p>
+            </div>
+            <p class="colour-doc__card-copy">Required visual information for active components, states and graphics against adjacent colours; exceptions apply.</p>
+            <p class="colour-doc__card-meta">SC 1.4.11 · Non-text Contrast</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="colour-doc__stack">
+      <div class="colour-doc__lead">
+        <h2 class="colour-doc__heading">02 / Colour contrast matrix</h2>
+        <p class="colour-doc__copy">
+          Each specimen uses its original variable as the background. Sample text uses Base/Black or Base/White. Failing samples are intentionally unchanged; all results are labelled outside the specimen.
+        </p>
+        <p class="colour-doc__note">
+          PASS / FAIL applies to the stated text-size threshold. The large-text result also meets or misses the numeric 3:1 threshold for non-text contrast; it does not validate a complete UI. Ratios are symmetric for these opaque pairs. Legacy DELETE/Red-OLD is retained for review but remains marked for removal.
+        </p>
+      </div>
+
+      <div class="colour-doc__group">
+        <h3 class="colour-doc__heading">Primary</h3>
+        {% render 'colour-contrast-table', group: 'primary' %}
+      </div>
+
+      <div class="colour-doc__group">
+        <h3 class="colour-doc__heading">Secondary</h3>
+        {% render 'colour-contrast-table', group: 'secondary' %}
+      </div>
+
+      <div class="colour-doc__group">
+        <h3 class="colour-doc__heading">Base</h3>
+        {% render 'colour-contrast-table', group: 'base' %}
+      </div>
+
+      <div class="colour-doc__group">
+        <h3 class="colour-doc__heading">Accessibility Focus</h3>
+        {% render 'colour-contrast-table', group: 'focus' %}
+      </div>
+
+      <div class="colour-doc__group">
+        <h3 class="colour-doc__heading">Existing Red &gt; To remove</h3>
+        {% render 'colour-contrast-table', group: 'legacy' %}
+      </div>
+    </div>
+
+    <div class="colour-doc__stack">
+      <div class="colour-doc__notes">
+        <div class="colour-doc__notes-col">
+          <h2 class="colour-doc__heading">03 / Measurement notes</h2>
+          <p class="colour-doc__copy">
+            Contrast ratio = (L lighter + 0.05) / (L darker + 0.05), using WCAG relative luminance from the stored floating-point sRGB values. All colours are fully opaque. Ratios are displayed to 2 decimals; PASS / FAIL uses unrounded measurements.
+          </p>
+          <p class="colour-doc__copy">
+            Base/Black is #373A3B, not #000000. Hex labels are rounded display values. Secondary/Orange retains its original variable name despite its pale appearance. DELETE/Red-OLD is shown by its full legacy name.
+          </p>
+          <p class="colour-doc__emphasis">
+            Specimens are bound to live variables. Numeric labels are a snapshot from 8 October 2026 and must be recalculated after any variable change.
+          </p>
+        </div>
+        <div class="colour-doc__notes-col">
+          <h2 class="colour-doc__heading">W3C understanding documents</h2>
+          <div class="colour-doc__source">
+            <p class="colour-doc__source-title">SC 1.4.3 · Contrast (Minimum)</p>
+            <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html</a>
+          </div>
+          <div class="colour-doc__source">
+            <p class="colour-doc__source-title">SC 1.4.11 · Non-text Contrast</p>
+            <a href="https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html">https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html</a>
+          </div>
+          <div class="colour-doc__source">
+            <p class="colour-doc__source-title">SC 1.4.1 · Use of Color</p>
+            <a href="https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html">https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html</a>
+          </div>
+          <p class="colour-doc__copy">
+            Do not use colour alone to convey information. Keep text labels, symbols or other cues alongside status and state information.
+          </p>
+        </div>
+      </div>
+      <div class="colour-doc__footer">
+        <p>COLOUR COLLECTION · MODE 1 · 15 VARIABLES · 30 COMPARISONS</p>
+        <p>Contrast reference, not conformance certification · Snapshot 8 October 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Colour accessibility",
+  "tag": "section",
+  "class": "colour-accessibility-section",
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "presets": [
+    {
+      "name": "Colour accessibility"
+    }
+  ]
+}
+{% endschema %}

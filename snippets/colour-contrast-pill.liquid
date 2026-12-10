@@ -1,0 +1,24 @@
+{% doc %}
+  PASS or FAIL pill for one text-size assessment.
+  @param {string} status - "pass" or "fail"
+{% enddoc %}
+
+{% liquid
+  if status == 'pass'
+    assign pill_label = 'PASS'
+    assign pill_icon = 'icon-contrast-pass.svg'
+  else
+    assign pill_label = 'FAIL'
+    assign pill_icon = 'icon-contrast-fail.svg'
+  endif
+%}
+
+<span class="colour-pill colour-pill--{{ status | default: 'fail' }}">
+  <img
+    src="{{ pill_icon | asset_url }}"
+    alt=""
+    width="12"
+    height="12"
+  >
+  <span>{{ pill_label }}</span>
+</span>

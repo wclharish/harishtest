@@ -1,0 +1,36 @@
+@use "variables" as *;
+
+// Live CSS variables. Specimens and theme styles read these names.
+:root {
+  --primary-accent: #{$theme-primary-accent};
+  --primary-primary: #{$theme-primary-primary};
+  --secondary-peach: #{$theme-secondary-peach};
+  --secondary-mustard: #{$theme-secondary-mustard};
+  --secondary-orange: #{$theme-secondary-orange};
+  --secondary-accent-hue: #{$theme-secondary-accent-hue};
+  --secondary-teal: #{$theme-secondary-teal};
+  --base-black: #{$theme-base-black};
+  --base-white: #{$theme-base-white};
+  --base-gray-1: #{$theme-base-gray-1};
+  --base-gray-2: #{$theme-base-gray-2};
+  --base-gray-3: #{$theme-base-gray-3};
+  --base-gray-4: #{$theme-base-gray-4};
+  --accessibility-focus: #{$theme-accessibility-focus};
+  --delete-red-old: #{$theme-delete-red-old};
+
+  --doc-text: #{$theme-doc-text};
+  --doc-muted: #{$theme-doc-muted};
+  --doc-border: #{$theme-doc-border};
+  --doc-surface: #{$theme-doc-surface};
+  --doc-pass-background: #{$theme-doc-pass-background};
+  --doc-pass-text: #{$theme-doc-pass-text};
+  --doc-fail-background: #{$theme-doc-fail-background};
+  --doc-fail-text: #{$theme-doc-fail-text};
+
+  --space-md: #{$space-md};
+  --space-xl: #{$space-xl};
+  --space-2xl: #{$space-2xl};
+  --radius-md: #{$radius-md};
+  --radius-card: #{$radius-card};
+  --radius-full: #{$radius-full};
+}

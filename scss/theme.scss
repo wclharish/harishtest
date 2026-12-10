@@ -3,6 +3,7 @@
 */
 
 @use "utils" as *;
+@use "utils/css-vars";
 
 // Layout
 @use "layout/header";
@@ -13,3 +14,4 @@
 @use "components/buttons";
 @use "components/forms";
 @use "components/navigation";
+@use "components/colour-accessibility";

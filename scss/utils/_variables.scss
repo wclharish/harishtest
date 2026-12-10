@@ -1,21 +1,61 @@
-// Colors
-$color-primary: #000000;
-$color-secondary: #333333;
-$color-accent: #ff0000;
-$color-background: #ffffff;
-$theme-primary-accent: #D71697;
-$theme-primary-primary: #0E3C60;
-$theme-secondary-peach: #FF957D;
-$theme-secondary-mustard: #DCC946;
-$theme-secondary-orange: #F2F0E4;
-$theme-secondary-accent-hue: #FEFAFD;
-$theme-secondary-teal: #0F6577;
+// Colour collection from Pure Fashions UI 2026.
+// Names follow the Figma variables. Hex values are the displayed snapshot from 8 October 2026.
+
+// Primary
+$theme-primary-accent: #d71697;
+$theme-primary-primary: #0e3c60;
+
+// Secondary
+$theme-secondary-peach: #ff957d;
+$theme-secondary-mustard: #dcc946;
+$theme-secondary-orange: #f2f0e4;
+$theme-secondary-accent-hue: #fefafd;
+$theme-secondary-teal: #0f6577;
+
+// Base
+$theme-base-black: #373a3b;
+$theme-base-white: #ffffff;
+$theme-base-gray-1: #3d4145;
+$theme-base-gray-2: #6e7071;
+$theme-base-gray-3: #efefef;
+$theme-base-gray-4: #fcfcfc;
+
+// Accessibility
+$theme-accessibility-focus: #ffde02;
+
+// Legacy, retained for the contrast reference and marked for removal
+$theme-delete-red-old: #e93274;
+
+// Documentation chrome for the colour accessibility reference
+$theme-doc-text: #242729;
+$theme-doc-muted: #5b6064;
+$theme-doc-border: #d9dcde;
+$theme-doc-surface: #f5f6f6;
+$theme-doc-pass-background: #e8f7ee;
+$theme-doc-pass-text: #1f7a3d;
+$theme-doc-fail-background: #fdecec;
+$theme-doc-fail-text: #d92d20;
+
+// Brand aliases used by theme styles
+$color-primary: $theme-primary-primary;
+$color-secondary: $theme-base-black;
+$color-accent: $theme-primary-accent;
+$color-background: $theme-base-white;
 
 // Typography
-$font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+$font-body: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 $font-heading: $font-body;
 
+// Spacing and radius from the Figma variable collection
+$space-md: 6px;
+$space-xl: 24px;
+$space-2xl: 32px;
+$radius-md: 6px;
+$radius-card: 13px;
+$radius-full: 999px;
+
 $page-content-width: 1480px;
+$colour-doc-width: 1312px;
 
 $padding-lg: 16px;
 $padding-6xl: 60px;

@@ -1,0 +1,206 @@
+{% doc %}
+  Comparison table for one colour group.
+  @param {string} group - primary, secondary, base, focus, or legacy
+{% enddoc %}
+
+<div class="colour-table-scroll">
+  <table class="colour-table">
+    <thead>
+      <tr>
+        <th scope="col">
+          <span class="colour-table__titles">
+            <span class="colour-table__col-title">Colour variable</span>
+            <span class="colour-table__col-detail">Original name / displayed hex</span>
+          </span>
+        </th>
+        <th scope="col">
+          <span class="colour-table__titles">
+            <span class="colour-table__col-title">Against Base/Black · #373A3B</span>
+            <span class="colour-table__col-detail">Live specimen / ratio / AA text assessment</span>
+          </span>
+        </th>
+        <th scope="col">
+          <span class="colour-table__titles">
+            <span class="colour-table__col-title">Against Base/White · #FFFFFF</span>
+            <span class="colour-table__col-detail">Live specimen / ratio / AA text assessment</span>
+          </span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {% case group %}
+        {% when 'primary' %}
+          {% render 'colour-contrast-row',
+            name: 'Primary/Accent',
+            hex: '#D71697',
+            token: '--primary-accent',
+            black_ratio: '2.43:1',
+            black_normal: 'fail',
+            black_large: 'fail',
+            white_ratio: '4.72:1',
+            white_normal: 'pass',
+            white_large: 'pass'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Primary/Primary',
+            hex: '#0E3C60',
+            token: '--primary-primary',
+            black_ratio: '1.00:1',
+            black_normal: 'fail',
+            black_large: 'fail',
+            white_ratio: '11.45:1',
+            white_normal: 'pass',
+            white_large: 'pass'
+          %}
+        {% when 'secondary' %}
+          {% render 'colour-contrast-row',
+            name: 'Secondary/Peach',
+            hex: '#FF957D',
+            token: '--secondary-peach',
+            black_ratio: '5.38:1',
+            black_normal: 'pass',
+            black_large: 'pass',
+            white_ratio: '2.13:1',
+            white_normal: 'fail',
+            white_large: 'fail'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Secondary/Mustard',
+            hex: '#DCC946',
+            token: '--secondary-mustard',
+            black_ratio: '6.82:1',
+            black_normal: 'pass',
+            black_large: 'pass',
+            white_ratio: '1.68:1',
+            white_normal: 'fail',
+            white_large: 'fail'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Secondary/Orange',
+            hex: '#F2F0E4',
+            token: '--secondary-orange',
+            black_ratio: '10.03:1',
+            black_normal: 'pass',
+            black_large: 'pass',
+            white_ratio: '1.14:1',
+            white_normal: 'fail',
+            white_large: 'fail'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Secondary/Accent-hue',
+            hex: '#FEFAFD',
+            token: '--secondary-accent-hue',
+            black_ratio: '11.09:1',
+            black_normal: 'pass',
+            black_large: 'pass',
+            white_ratio: '1.03:1',
+            white_normal: 'fail',
+            white_large: 'fail'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Secondary/Teal',
+            hex: '#0F6577',
+            token: '--secondary-teal',
+            black_ratio: '1.72:1',
+            black_normal: 'fail',
+            black_large: 'fail',
+            white_ratio: '6.67:1',
+            white_normal: 'pass',
+            white_large: 'pass'
+          %}
+        {% when 'base' %}
+          {% render 'colour-contrast-row',
+            name: 'Base/Black',
+            hex: '#373A3B',
+            token: '--base-black',
+            black_ratio: '1.00:1',
+            black_normal: 'fail',
+            black_large: 'fail',
+            white_ratio: '11.47:1',
+            white_normal: 'pass',
+            white_large: 'pass'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Base/White',
+            hex: '#FFFFFF',
+            token: '--base-white',
+            black_ratio: '11.47:1',
+            black_normal: 'pass',
+            black_large: 'pass',
+            white_ratio: '1.00:1',
+            white_normal: 'fail',
+            white_large: 'fail'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Base/Gray-1',
+            hex: '#3D4145',
+            token: '--base-gray-1',
+            black_ratio: '1.11:1',
+            black_normal: 'fail',
+            black_large: 'fail',
+            white_ratio: '10.29:1',
+            white_normal: 'pass',
+            white_large: 'pass'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Base/Gray-2',
+            hex: '#6E7071',
+            token: '--base-gray-2',
+            black_ratio: '2.31:1',
+            black_normal: 'fail',
+            black_large: 'fail',
+            white_ratio: '4.97:1',
+            white_normal: 'pass',
+            white_large: 'pass'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Base/Gray-3',
+            hex: '#EFEFEF',
+            token: '--base-gray-3',
+            black_ratio: '9.99:1',
+            black_normal: 'pass',
+            black_large: 'pass',
+            white_ratio: '1.15:1',
+            white_normal: 'fail',
+            white_large: 'fail'
+          %}
+          {% render 'colour-contrast-row',
+            name: 'Base/Gray-4',
+            hex: '#FCFCFC',
+            token: '--base-gray-4',
+            black_ratio: '11.14:1',
+            black_normal: 'pass',
+            black_large: 'pass',
+            white_ratio: '1.03:1',
+            white_normal: 'fail',
+            white_large: 'fail'
+          %}
+        {% when 'focus' %}
+          {% render 'colour-contrast-row',
+            name: 'Accessibility/focus',
+            hex: '#FFDE02',
+            token: '--accessibility-focus',
+            black_ratio: '8.58:1',
+            black_normal: 'pass',
+            black_large: 'pass',
+            white_ratio: '1.34:1',
+            white_normal: 'fail',
+            white_large: 'fail',
+            focus: true
+          %}
+        {% when 'legacy' %}
+          {% render 'colour-contrast-row',
+            name: 'DELETE/Red-OLD',
+            hex: '#E93274',
+            token: '--delete-red-old',
+            black_ratio: '2.83:1',
+            black_normal: 'fail',
+            black_large: 'fail',
+            white_ratio: '4.06:1',
+            white_normal: 'fail',
+            white_large: 'pass'
+          %}
+      {% endcase %}
+    </tbody>
+  </table>
+</div>

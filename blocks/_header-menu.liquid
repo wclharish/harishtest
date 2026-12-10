@@ -94,8 +94,15 @@
 
     {% capture children %}
       {% for link in block_settings.menu.links %}
+        {% liquid
+          assign nav_emphasis = 'standard'
+          assign nav_title = link.title | downcase
+          if nav_title == 'offers' or link.handle contains 'offer'
+            assign nav_emphasis = 'offers'
+          endif
+        %}
         <li
-          class="menu-list__list-item"
+          class="menu-list__list-item{% if nav_emphasis == 'offers' %} menu-list__list-item--offers{% endif %}"
           on:blur="/deactivate"
           on:pointerenter="/activate"
           on:pointerleave="/deactivate"
@@ -112,6 +119,15 @@
             {% endif %}
             ref="menuitem"
           >
+            {% if nav_emphasis == 'offers' %}
+              <img
+                class="menu-list__tag"
+                src="{{ 'icon-nav-tag.svg' | asset_url }}"
+                alt=""
+                width="16"
+                height="16"
+              >
+            {% endif %}
             <span class="menu-list__link-title">{{- link.title -}}</span>
           </a>
           {%- if link.links != blank -%}
@@ -125,14 +141,34 @@
               on:click="/toggle"
             >
               <span class="visually-hidden">{{ 'accessibility.show_submenu' | t: title: link.title }}</span>
-              <svg
-                class="menu-list__disclosure-icon"
-                aria-hidden="true"
-                focusable="false"
-                viewBox="0 0 10 6"
+              <img
+                class="menu-list__chevron menu-list__chevron--down"
+                src="{{ 'icon-nav-chevron-down.svg' | asset_url }}"
+                alt=""
+                width="14"
+                height="14"
               >
-                {%- render 'icon', icon: 'caret' -%}
-              </svg>
+              <img
+                class="menu-list__chevron menu-list__chevron--offers"
+                src="{{ 'icon-nav-chevron-down-offers.svg' | asset_url }}"
+                alt=""
+                width="14"
+                height="14"
+              >
+              <img
+                class="menu-list__chevron menu-list__chevron--focus"
+                src="{{ 'icon-nav-chevron-down-focus.svg' | asset_url }}"
+                alt=""
+                width="14"
+                height="14"
+              >
+              <img
+                class="menu-list__chevron menu-list__chevron--up"
+                src="{{ 'icon-nav-chevron-up.svg' | asset_url }}"
+                alt=""
+                width="14"
+                height="14"
+              >
             </button>
             </span>
             {%- comment -%}

@@ -1,0 +1,66 @@
+{% doc %}
+  One colour variable compared with Base/Black and Base/White.
+  @param {string} name - Variable name, such as Primary/Accent
+  @param {string} hex - Displayed hex
+  @param {string} token - CSS variable name, including the leading dashes
+  @param {string} black_ratio - Contrast against Base/Black
+  @param {string} black_normal - pass or fail for normal text on black
+  @param {string} black_large - pass or fail for large text on black
+  @param {string} white_ratio - Contrast against Base/White
+  @param {string} white_normal - pass or fail for normal text on white
+  @param {string} white_large - pass or fail for large text on white
+  @param {boolean} [focus] - Dashed focus treatment for Accessibility/focus
+{% enddoc %}
+
+<tr
+  class="colour-table__row{% if focus %} colour-table__row--focus{% endif %}"
+  style="--specimen: var({{ token }});"
+>
+  <th class="colour-table__identity" scope="row">
+    <div class="colour-identity">
+      <span class="colour-swatch" aria-hidden="true"></span>
+      <span class="colour-identity__meta">
+        <span class="colour-identity__name">{{ name }}</span>
+        <span class="colour-identity__hex">{{ hex }}</span>
+      </span>
+    </div>
+  </th>
+  <td>
+    <div class="colour-compare" style="--specimen-ink: var(--base-black);">
+      <div class="colour-specimen" aria-hidden="true">
+        <p class="colour-specimen__normal">Normal text</p>
+        <p class="colour-specimen__large">Large text</p>
+      </div>
+      <div class="colour-measure">
+        <p class="colour-ratio">{{ black_ratio }}</p>
+        <div class="colour-assess">
+          <p class="colour-assess__label">Normal text</p>
+          {% render 'colour-contrast-pill', status: black_normal %}
+        </div>
+        <div class="colour-assess">
+          <p class="colour-assess__label">Large text</p>
+          {% render 'colour-contrast-pill', status: black_large %}
+        </div>
+      </div>
+    </div>
+  </td>
+  <td>
+    <div class="colour-compare" style="--specimen-ink: var(--base-white);">
+      <div class="colour-specimen" aria-hidden="true">
+        <p class="colour-specimen__normal">Normal text</p>
+        <p class="colour-specimen__large">Large text</p>
+      </div>
+      <div class="colour-measure">
+        <p class="colour-ratio">{{ white_ratio }}</p>
+        <div class="colour-assess">
+          <p class="colour-assess__label">Normal text</p>
+          {% render 'colour-contrast-pill', status: white_normal %}
+        </div>
+        <div class="colour-assess">
+          <p class="colour-assess__label">Large text</p>
+          {% render 'colour-contrast-pill', status: white_large %}
+        </div>
+      </div>
+    </div>
+  </td>
+</tr>

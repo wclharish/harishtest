@@ -1,3 +1,149 @@
-@use "../utils" as *;
+// Desktop header navigation items.
+// States follow Pure Fashions / Navigation item (Figma 2:3332).
 
-// Navigation styles
+@media screen and (min-width: 750px) {
+  .header-menu .menu-list__list-item > .menu-list__link,
+  .header-menu .menu-list__trigger {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-sizing: border-box;
+    height: 48px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 4px;
+    background: var(--base-white);
+    color: var(--primary-primary);
+    text-decoration: none;
+  }
+
+  .header-menu .menu-list__trigger .menu-list__link {
+    height: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .header-menu .menu-list__link-title {
+    padding-inline: 0;
+    color: var(--primary-primary);
+    font-family: var(--font-body--family), Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    font-style: normal;
+    line-height: normal;
+    letter-spacing: normal;
+    text-transform: none;
+    text-decoration: none;
+  }
+
+  .header-menu .menu-list__tag,
+  .header-menu .menu-list__chevron {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .header-menu .menu-list__chevron--offers,
+  .header-menu .menu-list__chevron--focus,
+  .header-menu .menu-list__chevron--up {
+    display: none;
+  }
+
+  .header-menu .menu-list__list-item--offers .menu-list__chevron--down {
+    display: none;
+  }
+
+  .header-menu .menu-list__list-item--offers .menu-list__chevron--offers {
+    display: block;
+  }
+
+  .header-menu .menu-list__list-item--offers > .menu-list__link,
+  .header-menu .menu-list__list-item--offers > .menu-list__trigger {
+    border-radius: 4px;
+    background: var(--secondary-accent-hue);
+  }
+
+  .header-menu .menu-list__list-item--offers .menu-list__link-title {
+    color: var(--primary-accent);
+  }
+
+  .header-menu .menu-list__disclosure {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    transform: none;
+    opacity: 1;
+    color: inherit;
+    pointer-events: auto;
+  }
+
+  .header-menu .menu-list__list-item:hover > .menu-list__link,
+  .header-menu .menu-list__list-item:hover > .menu-list__trigger {
+    border-radius: 0;
+    border-bottom-color: var(--primary-primary);
+    background: var(--base-gray-4);
+  }
+
+  .header-menu .menu-list__link:focus-visible,
+  .header-menu .menu-list__trigger:has(:focus-visible) {
+    border: 2px dashed var(--base-black);
+    border-radius: 4px;
+    background: var(--accessibility-focus);
+    outline: none;
+  }
+
+  .header-menu .menu-list__link:focus-visible .menu-list__link-title,
+  .header-menu .menu-list__trigger:has(:focus-visible) .menu-list__link-title {
+    color: var(--base-black);
+    text-decoration: underline;
+    text-underline-position: from-font;
+  }
+
+  .header-menu .menu-list__trigger:has(:focus-visible) .menu-list__chevron--down,
+  .header-menu .menu-list__trigger:has(:focus-visible) .menu-list__chevron--offers {
+    display: none;
+  }
+
+  .header-menu .menu-list__trigger:has(:focus-visible) .menu-list__chevron--focus {
+    display: block;
+  }
+
+  .header-menu .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) > .menu-list__trigger {
+    border: 0;
+    border-bottom: 3px solid var(--primary-accent);
+    border-radius: 0;
+    background: var(--base-gray-4);
+  }
+
+  .header-menu .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) .menu-list__link-title {
+    font-weight: 400;
+    color: var(--primary-primary);
+    text-decoration: none;
+  }
+
+  .header-menu .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) .menu-list__chevron--down,
+  .header-menu .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) .menu-list__chevron--offers,
+  .header-menu .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) .menu-list__chevron--focus {
+    display: none;
+  }
+
+  .header-menu .menu-list__list-item:has(.menu-list__disclosure[aria-expanded='true']) .menu-list__chevron--up {
+    display: block;
+  }
+
+  .header-menu .menu-list__list-item--offers:hover > .menu-list__link,
+  .header-menu .menu-list__list-item--offers:hover > .menu-list__trigger {
+    border-bottom-color: var(--primary-accent);
+    background: var(--base-gray-4);
+  }
+}
